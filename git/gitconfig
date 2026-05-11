@@ -3,9 +3,60 @@
 	staged = diff --name-only --cached
 	unstaged = ls-files -m
 	unadded = ls-files . --exclude-standard --others
-	deleteremote = push origin --delete
+  deleteremote = push origin --delete
+  get-commit-message = log --format=%B -n 1
 [user]
 	email = dawagner@gmail.com
 	name = Daniel Wagner-Hall
 [push]
 	default = simple
+	autoSetupRemote = true
+	autoSetupRemote = true
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+[init]
+	defaultBranch = main
+[checkout]
+  defaultRemote = origin
+
+# From https://blog.gitbutler.com/how-git-core-devs-configure-git/
+
+# clearly makes git better
+
+[branch]
+        sort = -committerdate
+[tag]
+        sort = version:refname
+[diff]
+        algorithm = histogram
+        colorMoved = plain
+        mnemonicPrefix = true
+        renames = true
+[push]
+        default = simple
+        followTags = true
+[fetch]
+        prune = true
+        pruneTags = true
+
+# why the hell not?
+
+[commit]
+        verbose = true
+[rerere]
+        enabled = true
+        autoupdate = true
+[core]
+        excludesfile = ~/.gitignore
+[rebase]
+        autoSquash = true
+        autoStash = true
+        updateRefs = true
+
+# a matter of taste (uncomment if you dare)
+
+[merge]
+        conflictstyle = zdiff3
