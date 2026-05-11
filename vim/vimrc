@@ -37,8 +37,9 @@ function! Preserve(command)
 endfunction
 
 autocmd BufWritePre *.bzl :call Preserve('%!buildifier')
-autocmd BufWritePre *.bazel :call Preserve('%!buildifier')
+"autocmd BufWritePre *.bazel :call Preserve('%!buildifier')
 autocmd BufWritePre BUILD :call Preserve('%!buildifier')
-autocmd BufWritePre WORKSPACE :call Preserve('%!buildifier')
+autocmd BufWritePre BUILD.bazel :call Preserve('%!buildifier')
+"autocmd BufWritePre WORKSPACE :call Preserve('%!buildifier')
 
 set hidden " Don't force save on buffer switch
