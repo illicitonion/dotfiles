@@ -7,18 +7,26 @@ fi
 
 src="$1"
 if [[ $# -eq 2 ]]; then
-  dst="$2"
+  dst_basename="$2"
+  if [[ "${dst_basename}" == */* ]]; then
+    echo >&2 "dst-basename must not contain a slash"
+    exit 1
+  fi
 else
-  dst="$(basename "${src}")"
+  dst_basename="$(basename "${src}")"
 fi
 hostname=reich.illicitonion.com
 username=daw63
 
+www_root="/var/www/reich.illicitonion.com"
 date="$(date +"%Y%m%d")"
-dir="/var/www/reich.illicitonion.com/dump/${date}"
+dst_dir_rel="/dump/${date}"
+dst_rel="${dst_dir_rel}/${dst_basename}"
+dst_dir_abs="${www_root}/${dst_dir_rel}"
+dst_abs="${dst_dir_abs}/${dst_basename}"
 
-ssh ${username}@${hostname} mkdir -p -m 0755 "${dir}"
-scp "${src}" "${username}@${hostname}:\"${dir}/${dst}\""
-ssh "${username}@${hostname}" chmod 0644 \""${dir}/${dst}"\"
+ssh ${username}@${hostname} mkdir -p -m 0755 "${dst_dir_abs}"
+scp "${src}" "${username}@${hostname}:${dst_abs}"
+ssh "${username}@${hostname}" chmod 0644 "${dst_abs}"
 
-echo "http://${hostname}${dir}/${dst}"
+echo "http://${hostname}${dst_rel}"
